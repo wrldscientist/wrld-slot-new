@@ -543,7 +543,7 @@ if (cmd === 'setsaldo' || cmd === 'addsaldo') {
       return msg.reply(`⏰ Next daily reward available in: **${remainingHours}h ${remainingMins}m**`);
     }
     const streak = (now - u.last_daily < oneDay * 2) ? u.daily_streak + 1 : 1;
-    const reward = 1000000;
+    const reward = Math.floor(Math.random() * 9901) + 100; // acak 100 - 10.000
     const getCrate = Math.random() < 0.3 ? 1 : 0;
     db.prepare(`UPDATE users 
       SET wrldcash = wrldcash + ?, daily_streak = ?, last_daily = ?, weapon_crates = weapon_crates + ? 
